@@ -1,0 +1,28 @@
+import { Component, inject, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { GifsService } from '../services/gifs.service';
+
+@Component({
+  standalone: true,
+  selector: 'app-busqueda',
+  templateUrl: './busqueda.component.html',
+  styleUrls: ['./busqueda.component.css']
+})
+export class BusquedaComponent implements OnInit {
+  @ViewChild('txtBuscar') txtBuscar!: ElementRef<HTMLInputElement>; //manipulando el input via ViewChild
+
+  private gifsService = inject(GifsService);
+
+  ngOnInit(): void {
+  }
+  /* Unit testing tomar valor de un input y llamar a servicio */
+
+  buscar() {
+    const valor = this.txtBuscar.nativeElement.value;
+    if(valor.trim().length === 0) {
+      return;
+    }
+
+    this.gifsService.buscarGifs(valor);
+    this.txtBuscar.nativeElement.value = '';
+  }
+}
